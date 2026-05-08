@@ -62,3 +62,41 @@ blockquote {
 .vp-doc blockquote > p {
   font-size: 14px;
 }
+
+/* Feature boxes (Get Started page) */
+.vp-doc .feature-grid {
+  display: grid;
+  grid-template-columns: repeat(1, minmax(0, 1fr));
+  gap: 14px;
+  margin: 14px 0 22px;
+}
+
+@media (min-width: 640px) {
+  .vp-doc .feature-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .vp-doc .feature-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.vp-doc .feature-box {
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 12px;
+  padding: 16px 20px;
+}
+
+.vp-doc .feature-box h3 {
+  margin: 0 0 6px;
+  font-size: 15px;
+}
+
+.vp-doc .feature-box p {
+  margin: 0;
+  color: var(--vp-c-text-2);
+  font-size: 13px;
+  line-height: 1.5;
+}

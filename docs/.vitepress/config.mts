@@ -3,9 +3,10 @@ import { defineConfig } from "vitepress";
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
   lang: "en-US",
-  title: "Nexus Orbit",
+  title: "Nexus Orbit Doc",
   description: "SaaS Documentation",
   base: "/",
+  head: [["link", { rel: "icon", href: "/favicon.ico" }]],
 
   themeConfig: {
     // https://vitepress.dev/reference/default-theme-config
@@ -23,6 +24,13 @@ export default defineConfig({
             text: "",
             collapsed: false,
             items: [{ text: "Get Started", link: "/setup/get-started" }],
+          },
+          {
+            text: "",
+            collapsed: false,
+            items: [
+              { text: "Project Structure", link: "/setup/project-structure" },
+            ],
           },
         ],
       },
