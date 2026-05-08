@@ -1,0 +1,16 @@
+{
+  "devDependencies": {
+    "@iconify/vue": "^4.3.0",
+    "@tailwindcss/vite": "^4.1.11",
+    "tailwindcss": "^4.1.11",
+    "typescript": "^5.8.3",
+    "unplugin-icons": "^22.1.0",
+    "vitepress": "^1.6.3"
+  },
+  "scripts": {
+    "tailwind": "npx @tailwindcss/cli -i ./docs/.vitepress/theme/main.css -o ./docs/.vitepress/theme/tailwind.css --watch",
+    "dev": "vitepress dev docs",
+    "build": "vitepress build docs",
+    "preview": "vitepress preview docs"
+  }
+}
