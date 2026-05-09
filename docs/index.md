@@ -4,7 +4,7 @@ hide: true
 
 <script setup>
 if (typeof window !== 'undefined') {
-  window.location.replace('/setup/get-started')
+  window.location.replace('/introduction/get-started')
 }
 </script>
 

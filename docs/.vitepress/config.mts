@@ -17,90 +17,87 @@ export default defineConfig({
 
     sidebar: [
       {
-        text: "Setup",
+        text: "Introduction",
         collapsed: true,
         items: [
           {
             text: "",
             collapsed: false,
-            items: [{ text: "Get Started", link: "/setup/get-started" }],
+            items: [{ text: "Get Started", link: "/introduction/get-started" }],
           },
           {
             text: "",
             collapsed: false,
             items: [
-              { text: "Project Structure", link: "/setup/project-structure" },
+              {
+                text: "Project Structure",
+                link: "/introduction/project-structure",
+              },
             ],
           },
         ],
       },
 
       {
-        text: "Features",
+        text: "Core Features",
         collapsed: true,
         items: [
           {
             items: [
               {
-                text: "Auth",
+                text: "Authentication",
                 collapsed: true,
                 items: [
                   {
-                    text: "Google OAuth",
-                    link: "/features/auth/google-oauth",
+                    text: "Credential Based",
+                    link: "/core-features/authentication/credential-based",
                   },
                   {
-                    text: "Email Auth",
-                    link: "/features/auth/email-auth",
+                    text: "Google OAuth",
+                    link: "/core-features/authentication/google-oauth",
                   },
-                  // {
-                  //   text: "Magic Link",
-                  //   link: "/features/auth/magic-link",
-                  // },
                 ],
               },
-              { text: "Databases", link: "/features/databases/mongo-db" },
+              {
+                text: "Database",
+                collapsed: true,
+                items: [
+                  {
+                    text: "MongoDB",
+                    link: "/core-features/databases/mongo-db",
+                  },
+                  {
+                    text: "PostgreSQL",
+                    link: "/core-features/databases/postgre-sql",
+                  },
+                ],
+              },
+              {
+                text: "Storage",
+                collapsed: true,
+                items: [
+                  {
+                    text: "AWS S3",
+                    link: "/core-features/storage/aws-s3",
+                  },
+                  {
+                    text: "Cloudinary",
+                    link: "/core-features/storage/cloudinary",
+                  },
+                ],
+              },
               {
                 text: "Payments",
-                link: "/features/payments/stripe",
+                link: "/core-features/payment",
               },
 
               {
                 text: "Emails",
-                link: "/features/emails/resend",
+                link: "/core-features/emails",
               },
-              {
-                text: "Storage AWS",
-                link: "/features/storage/aws-s3-storage",
-              },
-              { text: "Error Handling", link: "/features/error-handling" },
               {
                 text: "SEO",
-                collapsed: true,
-                items: [
-                  {
-                    text: "Dynamic Metadata",
-                    link: "/features/seo/dynamic-metadata",
-                  },
-                  {
-                    text: "Sitemap",
-                    link: "/features/seo/sitemap",
-                  },
-                ],
-              },
-
-              {
-                text: "Pages and Layouts",
-                link: "/features/pages-and-layouts",
-              },
-              {
-                text: "API Routes",
-                link: "/features/api-routes",
-              },
-              { text: "Server Actions", link: "/features/server-actions" },
-              {
-                text: "Schema Validation",
-                link: "/features/schema-validation",
+                link: "/core-features/seo",
               },
             ],
           },
@@ -114,22 +111,19 @@ export default defineConfig({
           {
             text: "",
             collapsed: false,
-            items: [
-              { text: "Vercel", link: "/deployment/vercel" },
-              { text: "Netlify", link: "/deployment/netlify" },
-            ],
+            items: [{ text: "Vercel", link: "/deployment/vercel" }],
           },
         ],
       },
 
       {
-        text: "Extras",
+        text: "Resources",
         collapsed: true,
         items: [
           {
             text: "",
             collapsed: false,
-            items: [{ text: "References", link: "/extras/references" }],
+            items: [{ text: "References", link: "/resources/references" }],
           },
         ],
       },
@@ -146,8 +140,8 @@ export default defineConfig({
     // ],
 
     footer: {
-      message: "Built with SaaS Kit",
-      copyright: "© 2025 SaaS Kit",
+      message: "Built with Nexus Orbit",
+      copyright: "© 2026 Nexus Orbit",
     },
   },
 });

@@ -4,43 +4,82 @@ outline: deep
 
 # Deploying to Vercel
 
-Learn how to deploy your SaaS application using Vercel.
+Deploy your NexusOrbit SaaS app on **Vercel** for managed hosting, automatic scaling, and first-class **Next.js** integration. Vercel maintains Next.js, so builds and edge behavior align closely with what you run locally.
 
-Since Vercel is the creator of Next.js, deploying your SaaS application on their platform is a straightforward and highly integrated process.
+This guide covers linking your repository, environment variables, first deploy, custom domains, and continuous deployment.
 
-## Deployment Steps
+## 1. Prepare your project
 
-1. **Link Your Git Repository**:
+- Commit your work to **Git** (GitHub, GitLab, or Bitbucket).
+- Ensure **`.env.example`** (or your internal checklist) lists every variable the app needs so nothing is missed on Vercel.
+- **Do not commit secrets.** Real values belong only in Vercel’s dashboard (or your CI secrets), not in the repo.
 
-   - Begin by signing into your Vercel account.
-   - On your dashboard, click `"Add New..."` and select `"Project"`.
-   - Connect Vercel to your preferred Git provider (like `GitHub, GitLab, or Bitbucket`) and choose the repository for your SaaS project.
+## 2. Connect to Vercel
 
-2. **Configure Your Project**:
+### Sign in
 
-   - Vercel will automatically identify that your project uses `Next.js` and apply the correct framework settings.
-   - The build commands and output directories are typically `pre-configured` correctly, so you usually won't need to modify these `default settings`.
+1. Go to [vercel.com](https://vercel.com) and sign in, or create an account.
 
-3. **Add Environment Variables**:
+### Import the project
 
-   - In the project setup screen, find and expand the `"Environment Variables"` section. You can also add these later by navigating to Project `Settings > Environment Variables`.
-   - Carefully add all the required variables listed in your `.env` file, such as `DATABASE_URL, NEXTAUTH_SECRET, and RESEND_API_KEY`.
-   - Crucially, ensure these variables are assigned to the Production environment. You can also set different values for Preview or Development environments if needed.
+1. In the dashboard, choose **Add New…** → **Project**.
+2. Install or select your **Git provider** and pick the **NexusOrbit** (or your fork) repository.
 
-4. **Deploy Your Application**:
+### Framework detection
 
-   - Click the `"Deploy"` button to start the build and deployment process.
-   - After a few moments, your application will be live and accessible through a Vercel-provided subdomain `(e.g., your-app-name.vercel.app)`.
+Vercel usually **auto-detects Next.js** and sets:
 
-## Connecting a Custom Domain
+- **Build command** (e.g. `next build` / framework default)
+- **Output** appropriate for App Router
 
-Vercel simplifies the process of using your own domain:
+You rarely need to change defaults unless you use a custom monorepo root or build script.
 
-1. **Navigate to Domain Settings**: From your project's dashboard in `Vercel`, go to `Settings` and then `Domains`.
-2. **Add Your Domain**: Type your custom domain name (like `your-saas.com`) into the input field and click `"Add"`.
-3. **Update DNS Records**: Vercel will show you the necessary `DNS configuration`. You have two main options:
-   - Point your domain's nameservers to Vercel's (this is the recommended method).
-   - Alternatively, you can keep your existing nameservers and add the specific A or CNAME records `Vercel` provides.
-4. **Verification & SSL**: As soon as your DNS changes have propagated, Vercel will automatically verify your domain ownership and issue a free SSL certificate for it.
+## 3. Configure environment variables
 
-From this point on, every time you push changes to the connected Git branch, Vercel will automatically trigger a new deployment to update your live application.
+During import (or later under **Project → Settings → Environment Variables**):
+
+1. Add each variable from your local **`.env`**, for example:
+   - `DATABASE_URL`
+   - `AUTH_URL`, `AUTH_SECRET`
+   - OAuth keys (e.g. `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`)
+   - Email (`AUTH_RESEND_KEY` or equivalent)
+   - Stripe (`STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET`, …)
+   - Storage (S3 or Cloudinary), and any other keys your `config.ts` expects
+2. Assign each key to the right scope: **Production**, **Preview**, and/or **Development** as needed (preview deploys often need the same keys as production, sometimes with test credentials).
+
+::: tip
+You can add or edit variables anytime under **Project → Settings → Environment Variables**. Redeploy after changing secrets so new builds pick them up.
+:::
+
+::: warning
+Never commit API keys or database URLs to Git. Use Vercel’s UI (or your team’s secret manager) for production values.
+:::
+
+## 4. Deploy
+
+1. Click **Deploy** to run the first production build.
+2. When the build finishes, Vercel assigns a URL such as **`https://your-app.vercel.app`**.
+3. Pushes to your **connected branch** (commonly `main`) trigger **new deployments** automatically.
+
+Monitor builds and logs from the project’s **Deployments** tab.
+
+## 5. Custom domain
+
+1. Open **Project → Settings → Domains**.
+2. Enter your domain (e.g. `your-saas.com`) and follow the prompts.
+3. **DNS**: either:
+   - Point **nameservers** to Vercel (simplest), or
+   - Keep your registrar and add the **A / CNAME** records Vercel shows.
+
+After DNS propagates, Vercel verifies the domain and provisions **HTTPS** (Let’s Encrypt) automatically.
+
+Ensure **`appConfig.domainUrl`** (or your canonical app URL in config) matches the live domain so auth callbacks, Stripe redirects, and emails use the correct origin.
+
+## 6. Continuous deployment
+
+Every push to the linked Git branch triggers a new build and deployment. You can:
+
+- Inspect **build logs** and runtime **logs**
+- **Rollback** to a previous deployment from the dashboard
+
+For platform details and advanced options, see the [Vercel documentation](https://vercel.com/docs).
